@@ -35,7 +35,7 @@ export function AboutSkills() {
   return (
     <div>
       <h2 className="font-sans text-xl font-semibold tracking-tight text-foreground">
-        Skills & Technologies
+        Skills
       </h2>
       <div className="mt-6 space-y-6">
         {Object.entries(skills).map(([category, items]) => (

@@ -9,16 +9,22 @@ const socialLinks = [
 
 export function AboutHeader() {
   return (
-    <div className="flex flex-col items-center lg:items-start">
-      <div className="relative h-48 w-48 overflow-hidden rounded-lg bg-muted">
+    <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+      <div className="relative h-40 w-40 overflow-hidden rounded-full bg-muted">
         <Image
-          src="profile.png"
-          alt="Jihee Jeon"
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&q=80"
+          alt="Alex Chen"
           fill
           className="object-cover"
           priority
         />
       </div>
+      <h1 className="mt-6 font-sans text-2xl font-bold tracking-tight text-foreground">
+        Alex Chen
+      </h1>
+      <p className="mt-1 font-sans text-sm text-muted-foreground">
+        Frontend Developer
+      </p>
       <div className="mt-4 flex items-center gap-4">
         {socialLinks.map((link) => (
           <a
