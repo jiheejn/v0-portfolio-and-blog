@@ -9,11 +9,11 @@ import { ProjectModal } from "./project-modal"
 const projects = [
   {
     id: 1,
-    title: "TaskFlow",
+    title: "Giggles",
     description: "A modern project management app with real-time collaboration, kanban boards, and team analytics.",
-    techStack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    techStack: ["Next.js", "React", "Java", "Spring Boot", "PostgreSQL"],
     image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&q=80",
-    demoUrl: "#",
+    demoUrl: "https://giggles-frontend.vercel.app/",
     githubUrl: "#",
   },
   {
@@ -107,9 +107,9 @@ export function ProjectGrid() {
                 ))}
               </div>
               <div className="mt-4 flex w-full gap-2">
-                <Button 
-                  asChild 
-                  size="sm" 
+                <Button
+                  asChild
+                  size="sm"
                   className="flex-1 font-sans text-xs"
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -118,10 +118,10 @@ export function ProjectGrid() {
                     Live Demo
                   </a>
                 </Button>
-                <Button 
-                  asChild 
-                  variant="outline" 
-                  size="sm" 
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
                   className="flex-1 bg-transparent font-sans text-xs"
                   onClick={(e) => e.stopPropagation()}
                 >
