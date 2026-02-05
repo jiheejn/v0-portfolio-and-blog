@@ -1,7 +1,7 @@
 export function AboutBio() {
   return (
     <div className="prose prose-neutral max-w-none">
-      <h2 className="font-sans text-xl font-semibold tracking-tight text-foreground">
+      <h2 className="font-sans text-3xl font-bold tracking-tight text-foreground">
         About Me
       </h2>
       <div className="mt-4 space-y-4 font-serif text-base leading-relaxed text-muted-foreground">
@@ -29,6 +29,41 @@ export function AboutBio() {
           and anyone curious about the web. Feel free to reach out through any 
           of my social channels.
         </p>
+      </div>
+
+      <div className="mt-10">
+        <h3 className="font-sans text-xl font-semibold tracking-tight text-foreground">
+          Education
+        </h3>
+        <div className="mt-4 space-y-4">
+          <div className="flex flex-col gap-1">
+            <span className="font-sans text-sm text-muted-foreground">2021 - 2026</span>
+            <span className="font-sans text-base font-medium text-foreground">HTW Berlin</span>
+            <span className="font-serif text-sm text-muted-foreground">Game Design</span>
+          </div>
+          <div className="flex flex-col gap-1">
+            <span className="font-sans text-sm text-muted-foreground">2017 - 2019</span>
+            <span className="font-sans text-base font-medium text-foreground">Sungkonghoe University</span>
+            <span className="font-serif text-sm text-muted-foreground">English Literature</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-10">
+        <h3 className="font-sans text-xl font-semibold tracking-tight text-foreground">
+          Languages
+        </h3>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <span className="rounded-full bg-secondary px-3 py-1 font-sans text-sm text-secondary-foreground">
+            English
+          </span>
+          <span className="rounded-full bg-secondary px-3 py-1 font-sans text-sm text-secondary-foreground">
+            Deutsch
+          </span>
+          <span className="rounded-full bg-secondary px-3 py-1 font-sans text-sm text-secondary-foreground">
+            Korean
+          </span>
+        </div>
       </div>
     </div>
   )
