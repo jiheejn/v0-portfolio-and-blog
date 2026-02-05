@@ -58,7 +58,7 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
         <DialogContent 
           showCloseButton={false}
           aria-describedby={undefined}
-          className="fixed left-1/2 top-1/2 z-50 flex h-[90vh] w-[90vw] max-w-screen-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-none border border-border bg-background p-0 shadow-2xl gap-0"
+          className="fixed left-1/2 top-1/2 z-50 flex h-[90vh] w-full max-w-4xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-none border border-border bg-background p-0 shadow-2xl gap-0"
         >
           {/* Sticky Header */}
           <header className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-background px-6 py-4">
