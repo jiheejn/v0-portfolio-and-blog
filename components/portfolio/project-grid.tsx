@@ -79,7 +79,7 @@ export function ProjectGrid() {
           <article
             key={project.id}
             onClick={() => handleProjectClick(project)}
-            className="group cursor-pointer flex flex-col overflow-hidden border-2 border-border bg-card transition-all duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:border-foreground hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]"
+            className="group cursor-pointer flex flex-col overflow-hidden border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
           >
             <div className="relative aspect-[3/2] overflow-hidden bg-muted">
               <Image
