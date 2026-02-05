@@ -57,6 +57,7 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
         <DialogOverlay className="bg-black/60" />
         <DialogContent 
           showCloseButton={false}
+          aria-describedby={undefined}
           className="fixed left-1/2 top-1/2 z-50 flex h-[90vh] w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden border border-border bg-background p-0 shadow-2xl"
         >
           {/* Sticky Header */}
