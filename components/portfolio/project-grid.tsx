@@ -106,11 +106,11 @@ export function ProjectGrid() {
                   </span>
                 ))}
               </div>
-              <div className="mt-4 flex gap-2">
+              <div className="mt-4 flex w-full gap-2">
                 <Button 
                   asChild 
                   size="sm" 
-                  className="font-sans text-xs"
+                  className="flex-1 font-sans text-xs"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
@@ -122,7 +122,7 @@ export function ProjectGrid() {
                   asChild 
                   variant="outline" 
                   size="sm" 
-                  className="bg-transparent font-sans text-xs"
+                  className="flex-1 bg-transparent font-sans text-xs"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
