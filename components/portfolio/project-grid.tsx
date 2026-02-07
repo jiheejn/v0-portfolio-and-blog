@@ -106,6 +106,31 @@ export function ProjectGrid() {
                   </span>
                 ))}
               </div>
+              <div className="mt-4 flex w-full gap-2">
+                <Button 
+                  asChild 
+                  size="sm" 
+                  className="flex-1 font-sans text-xs"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+                    Live Demo
+                  </a>
+                </Button>
+                <Button 
+                  asChild 
+                  variant="outline" 
+                  size="sm" 
+                  className="flex-1 bg-transparent font-sans text-xs"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                    <Github className="mr-1.5 h-3.5 w-3.5" />
+                    GitHub
+                  </a>
+                </Button>
+              </div>
             </div>
           </article>
         ))}
