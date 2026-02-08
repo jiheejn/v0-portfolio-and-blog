@@ -6,22 +6,16 @@ export function AboutBio() {
       </h2>
       <div className="mt-4 space-y-4 font-serif text-base leading-relaxed text-muted-foreground">
         <p>
-          I am a frontend developer and writer based in San Francisco, passionate
-          about crafting accessible, performant, and delightful user experiences.
-          My work lies at the intersection of design and engineering, where I
-          strive to build interfaces that are both beautiful and functional.
+          {"I'm a Game Design student at HTW Berlin who enjoys shaping projects from the initial idea to a finished product. I'm especially motivated by being involved in the entire development process from concept and design to implementation and refinement."}
         </p>
         <p>
-          Currently, I work as a Senior Frontend Engineer at a fintech startup,
-          where I lead the development of our design system and contribute to
-          core product features. Previously, I spent three years at a design
-          agency, collaborating with clients ranging from early-stage startups
-          to Fortune 500 companies.
+          {"Alongside game development, I've recently started exploring web development through self-study and computer science courses at university. This helped me approach development in a more structured way, and I'm continuously building on this foundation through practice and new projects."}
         </p>
         <p>
-          Outside of development, I enjoy drawing, anime, music, and long walks.
-          I also enjoy climbing and running regularly, which helps me stay focused
-          and consistent.
+          I value learning through hands-on work and enjoy growing in teams that value communication and ownership. Outside of development, I enjoy drawing, anime, music, and long walks. I also enjoy climbing and running regularly, which helps me stay focused and consistent.
+        </p>
+        <p>
+          {"I'm currently seeking a mandatory internship where I can contribute to real projects, learn from experienced teams. I'm excited to learn wherever I can add value."}
         </p>
       </div>
 
