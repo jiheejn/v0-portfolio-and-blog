@@ -9,7 +9,7 @@ import { ProjectModal } from "./project-modal"
 const projects = [
   {
     id: 1,
-    title: "TaskFlow",
+    title: "Blog",
     description: "A modern project management app with real-time collaboration, kanban boards, and team analytics.",
     techStack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
     image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&q=80",
@@ -18,7 +18,7 @@ const projects = [
   },
   {
     id: 2,
-    title: "Palette",
+    title: "Giggles",
     description: "An AI-powered color palette generator that creates harmonious color schemes from natural language.",
     techStack: ["React", "OpenAI", "Tailwind CSS", "Vercel"],
     image: "https://images.unsplash.com/photo-1557683316-973673baf926?w=600&h=400&fit=crop&q=80",
@@ -36,7 +36,7 @@ const projects = [
   },
   {
     id: 4,
-    title: "FormKit",
+    title: "GobboVR",
     description: "A React form library with built-in validation, accessible components, and TypeScript-first design.",
     techStack: ["React", "TypeScript", "Zod", "npm"],
     image: "https://images.unsplash.com/photo-1555421689-d68471e189f2?w=600&h=400&fit=crop&q=80",
@@ -45,7 +45,7 @@ const projects = [
   },
   {
     id: 5,
-    title: "Metrics Dashboard",
+    title: "RamBuz",
     description: "A real-time analytics dashboard for tracking web performance, user behavior, and conversion rates.",
     techStack: ["Next.js", "D3.js", "ClickHouse", "WebSockets"],
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&q=80",
@@ -54,7 +54,7 @@ const projects = [
   },
   {
     id: 6,
-    title: "Snippets",
+    title: "Super Position",
     description: "A code snippet manager with syntax highlighting, tags, and quick search for developers.",
     techStack: ["React", "Electron", "SQLite", "Prism"],
     image: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=600&h=400&fit=crop&q=80",
@@ -107,9 +107,9 @@ export function ProjectGrid() {
                 ))}
               </div>
               <div className="mt-4 flex w-full gap-2">
-                <Button 
-                  asChild 
-                  size="sm" 
+                <Button
+                  asChild
+                  size="sm"
                   className="flex-1 font-sans text-xs"
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -118,10 +118,10 @@ export function ProjectGrid() {
                     Live Demo
                   </a>
                 </Button>
-                <Button 
-                  asChild 
-                  variant="outline" 
-                  size="sm" 
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
                   className="flex-1 bg-transparent font-sans text-xs"
                   onClick={(e) => e.stopPropagation()}
                 >

@@ -10,7 +10,7 @@ const _lora = Lora({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: 'Jihee Jeon | Developer & Writer',
-  description: 'Personal portfolio and blog of Jihee Jeon - Frontend Developer, Tech Writer, and Design Enthusiast',
+  description: 'Personal portfolio and blog of Jihee Jeon - Developer, Tech Writer, and Design Enthusiast',
   generator: 'v0.app',
   icons: {
     icon: [

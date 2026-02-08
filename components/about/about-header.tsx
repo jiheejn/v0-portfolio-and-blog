@@ -12,18 +12,18 @@ export function AboutHeader() {
     <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
       <div className="relative h-40 w-40 overflow-hidden rounded-full bg-muted">
         <Image
-          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&q=80"
-          alt="Alex Chen"
+          src="profile.png"
+          alt="Jihee Jeon"
           fill
           className="object-cover"
           priority
         />
       </div>
       <h1 className="mt-6 font-sans text-2xl font-bold tracking-tight text-foreground">
-        Alex Chen
+        Jihee Jeon
       </h1>
       <p className="mt-1 font-sans text-sm text-muted-foreground">
-        Frontend Developer
+        Developer&Designer
       </p>
       <div className="mt-4 flex items-center gap-4">
         {socialLinks.map((link) => (
