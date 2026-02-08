@@ -13,7 +13,8 @@ const skills = {
     "Blender",
   ],
   "Game Development": [
-    "Unity", "Unreal",
+    "Unity",
+    "Unreal",
   ],
 }
 
