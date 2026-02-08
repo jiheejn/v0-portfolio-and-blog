@@ -86,6 +86,7 @@ export function ProjectGrid() {
                 src={project.image || "/placeholder.svg"}
                 alt={project.title}
                 fill
+                priority={project.id === 1}
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
