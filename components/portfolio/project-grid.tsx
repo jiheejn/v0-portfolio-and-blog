@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { ExternalLink, Github } from "lucide-react"
+import { ExternalLink, Github, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ProjectModal } from "./project-modal"
 
@@ -33,6 +33,7 @@ const projects = [
     image: "gobbovr-main.png",
     demoUrl: "#",
     githubUrl: "#",
+    pdfUrl: "/pdfs/gobbovr.pdf",
   },
   {
     id: 4,
@@ -42,6 +43,7 @@ const projects = [
     image: "rambuz-main.png",
     demoUrl: "#",
     githubUrl: "#",
+    pdfUrl: "/pdfs/rambuz.pdf",
   },
   {
     id: 5,
@@ -51,6 +53,7 @@ const projects = [
     image: "superposition-main.png",
     demoUrl: "#",
     githubUrl: "#",
+    pdfUrl: "/pdfs/superposition.pdf",
   },
 ]
 
@@ -105,10 +108,17 @@ export function ProjectGrid() {
                   className="flex-1 font-sans text-xs"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
-                    Live Demo
-                  </a>
+                  {project.pdfUrl ? (
+                    <a href={project.pdfUrl} target="_blank" rel="noopener noreferrer">
+                      <FileText className="mr-1.5 h-3.5 w-3.5" />
+                      Details
+                    </a>
+                  ) : (
+                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+                      Live Demo
+                    </a>
+                  )}
                 </Button>
                 <Button
                   asChild

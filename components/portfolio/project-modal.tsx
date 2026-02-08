@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { X, ExternalLink, Github } from "lucide-react"
+import { X, ExternalLink, Github, FileText } from "lucide-react"
 import {
   Dialog,
   DialogContent,
@@ -20,6 +20,7 @@ interface Project {
   image: string
   demoUrl: string
   githubUrl: string
+  pdfUrl?: string
   content?: {
     sections: Array<{
       type: "image" | "text"
@@ -67,10 +68,17 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
             </DialogTitle>
             <div className="flex items-center gap-3">
               <Button asChild size="sm" className="font-sans text-xs">
-                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
-                  Live Demo
-                </a>
+                {project.pdfUrl ? (
+                  <a href={project.pdfUrl} target="_blank" rel="noopener noreferrer">
+                    <FileText className="mr-1.5 h-3.5 w-3.5" />
+                    Details
+                  </a>
+                ) : (
+                  <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+                    Live Demo
+                  </a>
+                )}
               </Button>
               <Button asChild variant="outline" size="sm" className="bg-transparent font-sans text-xs">
                 <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
