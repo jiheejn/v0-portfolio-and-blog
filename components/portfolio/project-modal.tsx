@@ -59,15 +59,15 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
         <DialogContent
           showCloseButton={false}
           aria-describedby={undefined}
-          className="fixed left-1/2 top-1/2 z-50 flex h-[90vh] w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-none border-[oklch(0.25_0_0)] bg-[oklch(0.12_0_0)] p-0 shadow-2xl gap-0"
+          className="fixed left-1/2 top-1/2 z-50 flex h-[90vh] w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-none border border-border bg-background p-0 shadow-2xl gap-0"
         >
           {/* Sticky Header */}
-          <header className="sticky top-0 z-10 flex items-center justify-between border-b border-[oklch(0.25_0_0)] bg-[oklch(0.12_0_0)] px-6 py-4">
-            <DialogTitle className="font-sans text-xl font-semibold text-[oklch(0.95_0_0)]">
+          <header className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-background px-6 py-4">
+            <DialogTitle className="font-sans text-xl font-semibold text-foreground">
               {project.title}
             </DialogTitle>
             <div className="flex items-center gap-3">
-              <Button asChild size="sm" className="bg-[oklch(0.95_0_0)] text-[oklch(0.12_0_0)] hover:bg-[oklch(0.85_0_0)] font-sans text-xs">
+              <Button asChild size="sm" className="font-sans text-xs">
                 {project.pdfUrl ? (
                   <a href={project.pdfUrl} target="_blank" rel="noopener noreferrer">
                     <FileText className="mr-1.5 h-3.5 w-3.5" />
@@ -80,13 +80,13 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
                   </a>
                 )}
               </Button>
-              <Button asChild variant="outline" size="sm" className="border-[oklch(0.35_0_0)] bg-transparent text-[oklch(0.95_0_0)] hover:bg-[oklch(0.22_0_0)] font-sans text-xs">
+              <Button asChild variant="outline" size="sm" className="bg-transparent font-sans text-xs">
                 <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                   <Github className="mr-1.5 h-3.5 w-3.5" />
                   GitHub
                 </a>
               </Button>
-              <DialogClose className="ml-2 p-1.5 text-[oklch(0.65_0_0)] transition-colors hover:bg-[oklch(0.22_0_0)] hover:text-[oklch(0.95_0_0)]">
+              <DialogClose className="ml-2 p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
                 <X className="h-5 w-5" />
                 <span className="sr-only">Close</span>
               </DialogClose>
@@ -99,7 +99,7 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
               {sections.map((section, index) => (
                 <div key={index}>
                   {section.type === "image" ? (
-                    <div className="relative aspect-video w-full bg-[oklch(0.22_0_0)]">
+                    <div className="relative aspect-video w-full bg-muted">
                       <Image
                         src={section.content || "/placeholder.svg"}
                         alt={`${project.title} screenshot`}
@@ -113,7 +113,7 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
                         {section.content.split("\n\n").map((paragraph, pIndex) => {
                           if (paragraph.startsWith("## ")) {
                             return (
-                              <h2 key={pIndex} className="mt-6 mb-3 font-sans text-lg font-semibold text-[oklch(0.95_0_0)] first:mt-0">
+                              <h2 key={pIndex} className="mt-6 mb-3 font-sans text-lg font-semibold text-foreground first:mt-0">
                                 {paragraph.replace("## ", "")}
                               </h2>
                             )
@@ -121,7 +121,7 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
                           if (paragraph.startsWith("- ")) {
                             const items = paragraph.split("\n").filter(item => item.startsWith("- "))
                             return (
-                              <ul key={pIndex} className="my-3 list-disc space-y-1.5 pl-5 font-serif text-[oklch(0.65_0_0)]">
+                              <ul key={pIndex} className="my-3 list-disc space-y-1.5 pl-5 font-serif text-muted-foreground">
                                 {items.map((item, iIndex) => (
                                   <li key={iIndex} className="leading-relaxed">
                                     {item.replace("- ", "")}
@@ -131,7 +131,7 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
                             )
                           }
                           return (
-                            <p key={pIndex} className="my-3 font-serif leading-relaxed text-[oklch(0.65_0_0)]">
+                            <p key={pIndex} className="my-3 font-serif leading-relaxed text-muted-foreground">
                               {paragraph}
                             </p>
                           )
