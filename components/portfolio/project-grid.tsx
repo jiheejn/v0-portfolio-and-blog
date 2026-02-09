@@ -9,12 +9,21 @@ import { ProjectModal } from "./project-modal"
 const projects = [
   {
     id: 1,
-    title: "Blog",
-    description: "A modern project management app with real-time collaboration, kanban boards, and team analytics.",
-    techStack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    title: "Personal Blog",
+    description: "A lightweight personal site built using Vercel's v0 AI tool to document projects, reflect on learning, and experiment with a simple publishing workflow.",
+    techStack: ["Next.js", "TypeScript", "Vercel", "v0"],
     image: "placeholder.jpg",
     demoUrl: "#",
     githubUrl: "#",
+    content: {
+      sections: [
+        { type: "image" as const, content: "placeholder.jpg" },
+        {
+          type: "text" as const,
+          content: `## Overview\n\nThis project was created as a fast, first version of my personal blog and portfolio using v0, an AI-powered UI prototyping tool by Vercel.\n\nThe focus was on clarity, structure, and publishing rather than feature complexity or custom implementation.\n\n## My Focus\n\n- Adapting and refining AI-generated layouts to fit my content and goals\n- Adjusting design details, structure, and copy for clarity and usability\n- Fast iteration from idea to a published site\n\n## Why it matters\n\nThis project reflects my approach to building: choosing the right tools, shipping efficiently, and focusing on communication and iteration over technical complexity when appropriate.`
+        },
+      ]
+    },
   },
   {
     id: 2,
