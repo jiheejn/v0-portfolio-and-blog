@@ -38,12 +38,21 @@ const projects = [
   {
     id: 4,
     title: "RamBuz",
-    description: "A real-time analytics dashboard for tracking web performance, user behavior, and conversion rates.",
-    techStack: ["Next.js", "D3.js", "ClickHouse", "WebSockets"],
+    description: "A colorful 3D action high-score game developed by a team of five students at HTW Berlin, focused on fast, satisfying gameplay and strong visual feedback.",
+    techStack: ["Unity", "C#", "Blender", "Github"],
     image: "rambuz-main.png",
     demoUrl: "#",
     githubUrl: "#",
     pdfUrl: "/pdfs/rambuz.pdf",
+    content: {
+      sections: [
+        { type: "image" as const, content: "rambuz-main.png" },
+        {
+          type: "text" as const,
+          content: `## Overview\n\nRAMBUZ is a colorful 3D action high-score game developed by a team of five students at HTW Berlin. The project focused on fast, satisfying gameplay, strong visual feedback, and a playful, accessible game feel.\n\n## Role: Game Design & Technical Development\n\nI was involved in multiple parts of the project, from game design decisions to technical implementation. I worked closely with the team to shape core mechanics, support the overall game feel, and help turn design ideas into a playable experience.\n\n## Responsibilities\n\n- Contributed to core gameplay mechanics and overall game feel\n- Participated in technical problem-solving during development\n- Supported visual and interaction design to ensure clear player feedback\n- Collaborated closely with team members across design and development\n\nThis project strengthened my interest in being involved across different stages of development and working closely with others to refine ideas through iteration and playtesting.`
+        },
+      ]
+    },
   },
   {
     id: 5,

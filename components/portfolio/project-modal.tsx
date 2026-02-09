@@ -41,8 +41,8 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
   // Default content sections if not provided
   const sections = project.content?.sections || [
     { type: "image" as const, content: project.image },
-    { 
-      type: "text" as const, 
+    {
+      type: "text" as const,
       content: `## Overview\n\n${project.description}\n\n## Tech Stack\n\nThis project was built using ${project.techStack.join(", ")}.\n\n## Key Features\n\n- Modern, responsive design\n- Optimized performance\n- Clean, maintainable code architecture\n- Comprehensive documentation`
     },
     { type: "image" as const, content: project.image },
@@ -56,7 +56,7 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogPortal>
         <DialogOverlay className="bg-black/60" />
-        <DialogContent 
+        <DialogContent
           showCloseButton={false}
           aria-describedby={undefined}
           className="fixed left-1/2 top-1/2 z-50 flex h-[90vh] w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-none border border-border bg-background p-0 shadow-2xl gap-0"
