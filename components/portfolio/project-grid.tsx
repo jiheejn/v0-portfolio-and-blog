@@ -75,12 +75,21 @@ const projects = [
   {
     id: 5,
     title: "Super Position",
-    description: "A code snippet manager with syntax highlighting, tags, and quick search for developers.",
-    techStack: ["React", "Electron", "SQLite", "Prism"],
+    description: "A sci-fi exploration 2D game where players manipulate the environment itself to progress, focused on spatial interaction and translating abstract ideas into playable systems.",
+    techStack: ["Unity", "C#", "Procreate", "Github"],
     image: "superposition-main.png",
     demoUrl: "#",
     githubUrl: "#",
     pdfUrl: "/pdfs/superposition.pdf",
+    content: {
+      sections: [
+        { type: "image" as const, content: "superposition-main.png" },
+        {
+          type: "text" as const,
+          content: `## Overview\n\nSuper Position is a sci-fi exploration 2D game where players manipulate the environment itself to progress. The project focused on spatial interaction, experimentation, and translating abstract ideas into playable systems.\n\n## Role: Game Design & Technical Development\n\nI worked across game design and development, focusing on building interactive systems and shaping how players explore and interact with the world. My role sat between design ideas and technical implementation.\n\n## Responsibilities\n\n- Designed and implemented core interaction systems\n- Developed gameplay-supporting systems such as inventory, dialogue, and menus\n- Built environment interactions that respond directly to player input\n- Contributed to UI, visual design, and overall game atmosphere\n- Worked closely with the team to iterate on mechanics and usability\n\nThis project highlighted the gap between developer logic and player logic, and taught me the importance of testing, observation, and iteration to improve clarity and usability.`
+        },
+      ]
+    },
   },
 ]
 
