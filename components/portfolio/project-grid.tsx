@@ -46,12 +46,21 @@ const projects = [
   {
     id: 3,
     title: "GobboVR",
-    description: "A React form library with built-in validation, accessible components, and TypeScript-first design.",
-    techStack: ["React", "TypeScript", "Zod", "npm"],
+    description: "A fantasy VR adventure game developed by a team of five during a three-week game jam, exploring VR-native mechanics such as spatial combat and movement.",
+    techStack: ["Unity", "C#", "Blender", "Github"],
     image: "gobbovr-main.png",
     demoUrl: "#",
     githubUrl: "#",
     pdfUrl: "/pdfs/gobbovr.pdf",
+    content: {
+      sections: [
+        { type: "image" as const, content: "gobbovr-main.png" },
+        {
+          type: "text" as const,
+          content: `## Overview\n\nGobboVR is a fantasy VR adventure game developed by a team of five during a three-week game jam.\n\nThe project explored VR-native mechanics such as spatial combat and movement, focusing on immersion and physical interaction.\n\n## My Role\n\nRole: Game Design & Technical Development\n\nI worked across game design and development, helping shape VR-specific mechanics and interactions. My focus was on translating design ideas into intuitive, physical experiences that work naturally in virtual reality.\n\n## Responsibilities\n\n- Co-designed and implemented core VR gameplay systems\n- Worked on interaction and movement mechanics tailored to VR\n- Contributed to VR-friendly UI and interaction design\n- Supported environment design with performance-aware assets\n- Collaborated closely with the team to scope and refine features within a short timeframe\n\nThis project deepened my understanding of VR design constraints and showed me how important clear interaction design and focused scoping are when building immersive experiences under tight deadlines.`
+        },
+      ]
+    },
   },
   {
     id: 4,
