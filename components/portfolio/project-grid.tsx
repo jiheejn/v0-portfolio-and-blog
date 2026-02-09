@@ -19,11 +19,20 @@ const projects = [
   {
     id: 2,
     title: "Giggles",
-    description: "An AI-powered color palette generator that creates harmonious color schemes from natural language.",
-    techStack: ["React", "OpenAI", "Tailwind CSS", "Vercel"],
+    description: "A lightweight web platform designed to help developers, designers, and product-minded creatives find partners for personal side projects.",
+    techStack: ["Java", "Spring Boot", "React", "Next.js", "PostgreSQL"],
     image: "placeholder.jpg",
     demoUrl: "#",
     githubUrl: "#",
+    content: {
+      sections: [
+        { type: "image" as const, content: "placeholder.jpg" },
+        {
+          type: "text" as const,
+          content: `## Project Overview\n\nGiggles is a lightweight web platform designed to help developers, designers, and product-minded creatives find partners for personal side projects. The goal was to create an easy and approachable space where people can connect based on the roles and skills they're looking for, without the friction of complex platforms.\n\n## Key Idea\n\nMany side projects fail not because of ideas, but because people lack the right collaborators. Giggles focuses on making it simple to find project partners by role and tech focus, encouraging small teams to grow together through hands-on projects.\n\n## Core Features\n\n- Browse and post side project ideas\n- Filter projects by required role (developer, designer, PM, etc.)\n- Filter by technology stack to quickly find relevant matches\n\nReal-time chat and language-based filtering are planned features for future iterations.\n\n## My Role & Responsibilities\n\nRole: Concept, Design & Full-Stack Development\n\nThis was my first personal web project after completing an additional semester of computer science courses at university. I planned and developed the project independently, aiming to experience the entire web development process at a manageable scale.\n\n### What I worked on\n\n- Defined the product concept and feature scope\n- Designed the UI/UX and created wireframes and layouts\n- Implemented a RESTful backend using Spring Boot and SQL\n- Connected frontend and backend into a functional web application\n- Set up the project using Docker for a structured development environment\n\n## Learning Focus\n\nRather than building as fast as possible, I focused on learning unfamiliar concepts properly and applying them step by step. Through this project, I gained hands-on experience with RESTful APIs, backend architecture, databases, and basic deployment workflows. It was also my first time designing a web interface, during which I learned to use Figma as part of the design process.\n\n## Timeline\n\nDevelopment period: 3 months\n\nThe project prioritized learning and understanding the full development lifecycle over speed, making it a valuable foundation for future, more complex web projects.`
+        },
+      ]
+    },
   },
   {
     id: 3,
