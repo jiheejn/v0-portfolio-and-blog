@@ -43,13 +43,13 @@ export function AboutBio() {
         </h3>
         <div className="mt-4 flex flex-wrap gap-2">
           <span className="rounded-full bg-secondary px-3 py-1 font-sans text-sm text-secondary-foreground">
-            English(fluent)
+            English (fluent)
           </span>
           <span className="rounded-full bg-secondary px-3 py-1 font-sans text-sm text-secondary-foreground">
-            Deutsch(fluent)
+            Deutsch (fluent)
           </span>
           <span className="rounded-full bg-secondary px-3 py-1 font-sans text-sm text-secondary-foreground">
-            Korean(Native)
+            Korean (native)
           </span>
         </div>
       </div>
