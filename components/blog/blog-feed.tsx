@@ -60,6 +60,9 @@ export function BlogFeed() {
             </div>
             <div className="flex-1">
               <div className="flex items-center gap-2">
+                <time className="font-sans text-sm text-muted-foreground">
+                  {post.date}
+                </time>
                 <div className="flex gap-1.5">
                   {post.tags.map((tag) => (
                     <span
@@ -70,9 +73,6 @@ export function BlogFeed() {
                     </span>
                   ))}
                 </div>
-                <time className="font-sans text-sm text-muted-foreground">
-                  {post.date}
-                </time>
               </div>
               <h2 className="mt-2 font-sans text-xl font-semibold leading-tight text-foreground group-hover:underline">
                 {post.title}
