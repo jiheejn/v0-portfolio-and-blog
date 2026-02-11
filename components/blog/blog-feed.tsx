@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useMemo } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
@@ -58,11 +58,7 @@ const blogPosts = [
   },
 ]
 
-const allTags = Array.from(new Set(blogPosts.flatMap((post) => post.tags)))
-
-export function BlogFeed() {
-  const [activeTag, setActiveTag] = useState<string | null>(null)
-
+export function BlogFeed({ activeTag }: { activeTag: string | null }) {
   const filteredPosts = useMemo(() => {
     if (!activeTag) return blogPosts
     return blogPosts.filter((post) => post.tags.includes(activeTag))
@@ -70,34 +66,6 @@ export function BlogFeed() {
 
   return (
     <div>
-      {/* Tag Filter Bar */}
-      <div className="mb-6 flex flex-wrap gap-2">
-        <button
-          onClick={() => setActiveTag(null)}
-          className={`rounded-full px-3 py-1 font-sans text-sm transition-colors ${
-            activeTag === null
-              ? "bg-foreground text-background"
-              : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-          }`}
-        >
-          All
-        </button>
-        {allTags.map((tag) => (
-          <button
-            key={tag}
-            onClick={() => setActiveTag(tag)}
-            className={`rounded-full px-3 py-1 font-sans text-sm transition-colors ${
-              activeTag === tag
-                ? "bg-foreground text-background"
-                : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-            }`}
-          >
-            {tag}
-          </button>
-        ))}
-      </div>
-
-      {/* Filtered Posts */}
       <div className="divide-y divide-border">
         <AnimatePresence mode="popLayout">
           {filteredPosts.map((post) => (
