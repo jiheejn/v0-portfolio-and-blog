@@ -78,15 +78,7 @@ export function BlogFeed({ activeTag }: { activeTag: string | null }) {
               transition={{ duration: 0.25, ease: "easeInOut" }}
               className="group py-6 first:pt-0"
             >
-              <Link href="#" className="flex items-start gap-6">
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-muted md:h-24 md:w-24">
-                  <Image
-                    src={post.image || "/placeholder.svg"}
-                    alt=""
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
+              <Link href="#" className="flex items-start justify-between gap-6">
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <time className="font-sans text-sm text-muted-foreground">
@@ -109,6 +101,14 @@ export function BlogFeed({ activeTag }: { activeTag: string | null }) {
                   <p className="mt-2 line-clamp-2 font-serif text-base leading-relaxed text-muted-foreground">
                     {post.excerpt}
                   </p>
+                </div>
+                <div className="relative w-32 shrink-0 overflow-hidden bg-muted aspect-[4/3] md:w-44">
+                  <Image
+                    src={post.image || "/placeholder.svg"}
+                    alt=""
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
               </Link>
             </motion.article>
