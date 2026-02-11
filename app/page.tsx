@@ -9,13 +9,13 @@ export default function BlogPage() {
   const [activeTag, setActiveTag] = useState<string | null>(null)
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
+    <div className="mx-auto max-w-6xl px-6 py-12">
       <BlogHeader />
-      <div className="mt-12 flex flex-col gap-16 lg:flex-row">
-        <div className="flex-1">
+      <div className="mt-12 flex flex-col gap-12 lg:flex-row lg:gap-16">
+        <div className="flex-[7]">
           <BlogFeed activeTag={activeTag} />
         </div>
-        <aside className="hidden w-48 shrink-0 lg:block">
+        <aside className="lg:flex-[3] lg:block hidden">
           <BlogSidebar activeTag={activeTag} onTagSelect={setActiveTag} />
         </aside>
       </div>
