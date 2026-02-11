@@ -107,7 +107,7 @@ export function BlogFeed({ activeTag }: { activeTag: string | null }) {
                     src={post.image || "/placeholder.svg"}
                     alt=""
                     fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover"
                   />
                 </div>
               </Link>
