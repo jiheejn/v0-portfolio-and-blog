@@ -30,7 +30,7 @@ const projects = [
     title: "Giggles",
     description: "A lightweight web platform designed to help developers, designers, and product-minded creatives find partners for personal side projects.",
     techStack: ["Java", "Spring Boot", "React", "Next.js", "PostgreSQL"],
-    image: "placeholder.jpg",
+    image: "/projects/giggles-main.jpg",
     demoUrl: "#",
     githubUrl: "#",
     content: {
