@@ -12,7 +12,7 @@ const projects = [
     title: "Personal Blog",
     description: "A lightweight personal site built using Vercel's v0 AI tool to document projects, reflect on learning, and experiment with a simple publishing workflow.",
     techStack: ["Next.js", "React", "Vercel", "v0"],
-    image: "placeholder.jpg",
+    image: "/projects/personal-blog-main.jpg",
     demoUrl: "#",
     githubUrl: "#",
     content: {
