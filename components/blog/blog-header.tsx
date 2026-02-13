@@ -15,8 +15,7 @@ export function BlogHeader() {
           Jihee Jeon
         </h1>
         <p className="mt-2 max-w-xl font-serif text-lg leading-relaxed text-muted-foreground">
-          Game and web development student, <br />
-          sharing what I learn and think as I grow.
+          Game and web development student, sharing what I learn and think as I grow.
         </p>
       </div>
     </header>
