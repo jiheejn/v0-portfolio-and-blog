@@ -1,10 +1,9 @@
 import Image from "next/image"
-import { Github, Linkedin, Twitter } from "lucide-react"
+import { Github, Linkedin } from "lucide-react"
 
 const socialLinks = [
   { name: "GitHub", icon: Github, href: "#" },
   { name: "LinkedIn", icon: Linkedin, href: "#" },
-  { name: "Twitter", icon: Twitter, href: "#" },
 ]
 
 export function AboutHeader() {
