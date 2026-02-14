@@ -8,7 +8,7 @@ const socialLinks = [
 
 export function AboutHeader() {
   return (
-    <div className="flex flex-col items-center text-center">
+    <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
       <div className="relative h-36 w-36 overflow-hidden rounded-full bg-muted lg:h-44 lg:w-44">
         <Image
           src="profile.png"

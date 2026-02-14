@@ -4,15 +4,17 @@ import { AboutSkills } from "@/components/about/about-skills"
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 lg:py-24">
-      <div className="flex flex-col items-center">
-        <AboutHeader />
-      </div>
-      <div className="mt-16 lg:mt-20">
-        <AboutBio />
-      </div>
-      <div className="mt-16 lg:mt-20">
-        <AboutSkills />
+    <div className="mx-auto max-w-5xl px-6 py-16 lg:py-24">
+      <div className="flex flex-col items-center gap-12 lg:flex-row lg:items-start lg:gap-20">
+        <div className="lg:sticky lg:top-24 lg:shrink-0">
+          <AboutHeader />
+        </div>
+        <div className="flex-1">
+          <AboutBio />
+          <div className="mt-16 lg:mt-20">
+            <AboutSkills />
+          </div>
+        </div>
       </div>
     </div>
   )
