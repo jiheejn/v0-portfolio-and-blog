@@ -8,8 +8,8 @@ const socialLinks = [
 
 export function AboutHeader() {
   return (
-    <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-      <div className="relative h-40 w-40 overflow-hidden rounded-full bg-muted">
+    <div className="flex flex-col items-center text-center">
+      <div className="relative h-36 w-36 overflow-hidden rounded-full bg-muted lg:h-44 lg:w-44">
         <Image
           src="profile.png"
           alt="Jihee Jeon"
@@ -18,13 +18,13 @@ export function AboutHeader() {
           priority
         />
       </div>
-      <h1 className="mt-6 font-sans text-2xl font-bold tracking-tight text-foreground">
+      <h1 className="mt-6 font-sans text-3xl font-bold tracking-wide text-foreground lg:text-4xl">
         Jihee Jeon
       </h1>
-      <p className="mt-1 font-sans text-sm text-muted-foreground">
-        Developer&Designer
+      <p className="mt-2 font-sans text-sm tracking-wider text-muted-foreground uppercase">
+        {"Developer & Designer"}
       </p>
-      <div className="mt-4 flex items-center gap-4">
+      <div className="mt-5 flex items-center gap-5">
         {socialLinks.map((link) => (
           <a
             key={link.name}

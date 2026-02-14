@@ -21,16 +21,16 @@ const skills = {
 export function AboutSkills() {
   return (
     <div>
-      <h2 className="font-sans text-xl font-semibold tracking-tight text-foreground">
+      <h2 className="font-sans text-2xl font-semibold tracking-wide text-foreground">
         Skills
       </h2>
-      <div className="mt-6 space-y-6">
+      <div className="mt-6 space-y-8">
         {Object.entries(skills).map(([category, items]) => (
           <div key={category}>
-            <h3 className="font-sans text-sm font-medium text-muted-foreground">
+            <h3 className="font-sans text-sm font-medium tracking-wider text-muted-foreground uppercase">
               {category}
             </h3>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-3">
               {items.map((skill) => (
                 <span
                   key={skill}

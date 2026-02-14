@@ -1,10 +1,10 @@
 export function AboutBio() {
   return (
-    <div className="prose prose-neutral max-w-none">
-      <h2 className="font-sans text-3xl font-bold tracking-tight text-foreground">
+    <div className="max-w-none">
+      <h2 className="font-sans text-2xl font-semibold tracking-wide text-foreground">
         About Me
       </h2>
-      <div className="mt-4 space-y-4 font-serif text-base leading-relaxed text-muted-foreground">
+      <div className="mt-6 space-y-5 font-serif text-base leading-7 tracking-wide text-muted-foreground">
         <p>
           {"I'm a Game Design student at HTW Berlin who enjoys shaping projects from the initial idea to a finished product. I'm especially motivated by being involved in the entire development process from concept and design to implementation and refinement."}
         </p>
@@ -19,11 +19,11 @@ export function AboutBio() {
         </p>
       </div>
 
-      <div className="mt-10">
-        <h3 className="font-sans text-xl font-semibold tracking-tight text-foreground">
+      <div className="mt-12">
+        <h3 className="font-sans text-2xl font-semibold tracking-wide text-foreground">
           Education
         </h3>
-        <div className="mt-4 space-y-4">
+        <div className="mt-6 space-y-5">
           <div className="flex flex-col gap-1">
             <span className="font-sans text-sm text-muted-foreground">2021 - 2026</span>
             <span className="font-sans text-base font-medium text-foreground">HTW Berlin</span>
@@ -37,11 +37,11 @@ export function AboutBio() {
         </div>
       </div>
 
-      <div className="mt-10">
-        <h3 className="font-sans text-xl font-semibold tracking-tight text-foreground">
+      <div className="mt-12">
+        <h3 className="font-sans text-2xl font-semibold tracking-wide text-foreground">
           Languages
         </h3>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-6 flex flex-wrap gap-3">
           <span className="rounded-full bg-secondary px-3 py-1 font-sans text-sm text-secondary-foreground">
             English (fluent)
           </span>
