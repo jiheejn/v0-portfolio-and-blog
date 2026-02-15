@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { X, ExternalLink, Github, FileText } from "lucide-react"
+import { X, ExternalLink, Github, FileText, Gamepad2 } from "lucide-react"
 import {
   Dialog,
   DialogContent,
@@ -21,6 +21,7 @@ interface Project {
   demoUrl: string
   githubUrl: string
   pdfUrl?: string
+  itchUrl?: string
   content?: {
     sections: Array<{
       type: "image" | "text"
@@ -81,10 +82,17 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
                 )}
               </Button>
               <Button asChild variant="outline" size="sm" className="bg-transparent font-sans text-xs">
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                  <Github className="mr-1.5 h-3.5 w-3.5" />
-                  GitHub
-                </a>
+                {project.itchUrl ? (
+                  <a href={project.itchUrl} target="_blank" rel="noopener noreferrer">
+                    <Gamepad2 className="mr-1.5 h-3.5 w-3.5" />
+                    itch.io
+                  </a>
+                ) : (
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                    <Github className="mr-1.5 h-3.5 w-3.5" />
+                    GitHub
+                  </a>
+                )}
               </Button>
               <DialogClose className="ml-2 p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
                 <X className="h-5 w-5" />

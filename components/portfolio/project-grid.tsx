@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { ExternalLink, Github, FileText } from "lucide-react"
+import { ExternalLink, Github, FileText, Gamepad2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ProjectModal } from "./project-modal"
 
@@ -71,6 +71,7 @@ const projects = [
     demoUrl: "#",
     githubUrl: "#",
     pdfUrl: "/pdfs/rambuz.pdf",
+    itchUrl: "https://lulujuga.itch.io/rambuz",
     content: {
       sections: [
         { type: "image" as const, content: "rambuz-main.png" },
@@ -172,10 +173,17 @@ export function ProjectGrid() {
                   className="flex-1 bg-transparent font-sans text-xs"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                    <Github className="mr-1.5 h-3.5 w-3.5" />
-                    GitHub
-                  </a>
+                  {project.itchUrl ? (
+                    <a href={project.itchUrl} target="_blank" rel="noopener noreferrer">
+                      <Gamepad2 className="mr-1.5 h-3.5 w-3.5" />
+                      itch.io
+                    </a>
+                  ) : (
+                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                      <Github className="mr-1.5 h-3.5 w-3.5" />
+                      GitHub
+                    </a>
+                  )}
                 </Button>
               </div>
             </div>
