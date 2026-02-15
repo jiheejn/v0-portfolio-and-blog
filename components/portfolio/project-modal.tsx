@@ -11,6 +11,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 interface Project {
   id: number
@@ -81,19 +87,44 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
                   </a>
                 )}
               </Button>
-              <Button asChild variant="outline" size="sm" className="bg-transparent font-sans text-xs">
-                {project.itchUrl ? (
-                  <a href={project.itchUrl} target="_blank" rel="noopener noreferrer">
-                    <Gamepad2 className="mr-1.5 h-3.5 w-3.5" />
-                    itch.io
-                  </a>
+              {project.itchUrl !== undefined ? (
+                project.itchUrl ? (
+                  <Button asChild variant="outline" size="sm" className="bg-transparent font-sans text-xs">
+                    <a href={project.itchUrl} target="_blank" rel="noopener noreferrer">
+                      <Gamepad2 className="mr-1.5 h-3.5 w-3.5" />
+                      Itch.io
+                    </a>
+                  </Button>
                 ) : (
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <span>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled
+                            className="bg-transparent font-sans text-xs"
+                          >
+                            <Gamepad2 className="mr-1.5 h-3.5 w-3.5" />
+                            Itch.io
+                          </Button>
+                        </span>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Currently not available</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                )
+              ) : (
+                <Button asChild variant="outline" size="sm" className="bg-transparent font-sans text-xs">
                   <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                     <Github className="mr-1.5 h-3.5 w-3.5" />
                     GitHub
                   </a>
-                )}
-              </Button>
+                </Button>
+              )}
               <DialogClose className="ml-2 p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
                 <X className="h-5 w-5" />
                 <span className="sr-only">Close</span>

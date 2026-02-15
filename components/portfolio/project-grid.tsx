@@ -4,6 +4,12 @@ import { useState } from "react"
 import Image from "next/image"
 import { ExternalLink, Github, FileText, Gamepad2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { ProjectModal } from "./project-modal"
 
 const projects = [
@@ -52,6 +58,7 @@ const projects = [
     demoUrl: "#",
     githubUrl: "#",
     pdfUrl: "/pdfs/gobbovr.pdf",
+    itchUrl: "",
     content: {
       sections: [
         { type: "image" as const, content: "gobbovr-main.png" },
@@ -91,6 +98,7 @@ const projects = [
     demoUrl: "#",
     githubUrl: "#",
     pdfUrl: "/pdfs/superposition.pdf",
+    itchUrl: "",
     content: {
       sections: [
         { type: "image" as const, content: "superposition-main.png" },
@@ -166,25 +174,56 @@ export function ProjectGrid() {
                     </a>
                   )}
                 </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="sm"
-                  className="flex-1 bg-transparent font-sans text-xs"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {project.itchUrl ? (
-                    <a href={project.itchUrl} target="_blank" rel="noopener noreferrer">
-                      <Gamepad2 className="mr-1.5 h-3.5 w-3.5" />
-                      itch.io
-                    </a>
+                {project.itchUrl !== undefined ? (
+                  project.itchUrl ? (
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="sm"
+                      className="flex-1 bg-transparent font-sans text-xs"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <a href={project.itchUrl} target="_blank" rel="noopener noreferrer">
+                        <Gamepad2 className="mr-1.5 h-3.5 w-3.5" />
+                        Itch.io
+                      </a>
+                    </Button>
                   ) : (
+                    <TooltipProvider>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <span className="flex-1" onClick={(e) => e.stopPropagation()}>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              disabled
+                              className="w-full bg-transparent font-sans text-xs"
+                            >
+                              <Gamepad2 className="mr-1.5 h-3.5 w-3.5" />
+                              Itch.io
+                            </Button>
+                          </span>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>Currently not available</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
+                  )
+                ) : (
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className="flex-1 bg-transparent font-sans text-xs"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                       <Github className="mr-1.5 h-3.5 w-3.5" />
                       GitHub
                     </a>
-                  )}
-                </Button>
+                  </Button>
+                )}
               </div>
             </div>
           </article>
