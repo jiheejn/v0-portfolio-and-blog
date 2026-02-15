@@ -111,7 +111,7 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
                           </Button>
                         </span>
                       </TooltipTrigger>
-                      <TooltipContent>
+                      <TooltipContent side="bottom">
                         <p>Currently not available</p>
                       </TooltipContent>
                     </Tooltip>
