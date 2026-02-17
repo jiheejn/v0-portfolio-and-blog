@@ -11,7 +11,7 @@ const _lora = Lora({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: 'Jihee Jeon | Game Design & Web Development',
   description: 'Personal portfolio and blog of Jihee Jeon - Game Design, Web Development, and Creative Projects',
-  generator: 'v0',
+  generator: 'v0.dev',
   icons: {
     icon: [
       {
