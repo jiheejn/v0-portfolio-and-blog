@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
 import { ExternalLink, Github, FileText, Gamepad2 } from "lucide-react"
+import { ShimmerImage } from "@/components/ui/shimmer-image"
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -130,10 +130,9 @@ export function ProjectGrid() {
             className="group cursor-pointer flex flex-col overflow-hidden border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
           >
             <div className="relative aspect-[3/2] overflow-hidden bg-muted">
-              <Image
+              <ShimmerImage
                 src={project.image || "/placeholder.svg"}
                 alt={project.title}
-                fill
                 priority={project.id === 1}
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />

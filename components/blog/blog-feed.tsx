@@ -1,10 +1,10 @@
 "use client"
 
 import { useMemo } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { blogPosts } from "@/lib/blog-data"
+import { ShimmerImage } from "@/components/ui/shimmer-image"
 
 export function BlogFeed({ activeTag }: { activeTag: string | null }) {
   const filteredPosts = useMemo(() => {
@@ -51,10 +51,9 @@ export function BlogFeed({ activeTag }: { activeTag: string | null }) {
                   </p>
                 </div>
                 <div className="relative w-32 shrink-0 overflow-hidden bg-muted aspect-[4/3] md:w-44">
-                  <Image
+                  <ShimmerImage
                     src={post.image || "/placeholder.svg"}
                     alt=""
-                    fill
                     className="object-cover"
                   />
                 </div>

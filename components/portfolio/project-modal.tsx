@@ -1,7 +1,7 @@
 "use client"
 
-import Image from "next/image"
 import { X, ExternalLink, Github, FileText, Gamepad2 } from "lucide-react"
+import { ShimmerImage } from "@/components/ui/shimmer-image"
 import {
   Dialog,
   DialogContent,
@@ -139,10 +139,9 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
                 <div key={index}>
                   {section.type === "image" ? (
                     <div className="relative aspect-video w-full bg-muted">
-                      <Image
+                      <ShimmerImage
                         src={section.content || "/placeholder.svg"}
                         alt={`${project.title} screenshot`}
-                        fill
                         className="object-cover"
                       />
                     </div>

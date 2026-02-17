@@ -1,7 +1,7 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import type { BlogPost } from "@/lib/blog-data"
+import { ShimmerImage } from "@/components/ui/shimmer-image"
 
 export function BlogPostDetail({ post }: { post: BlogPost }) {
   const paragraphs = post.content.split("\n\n")
@@ -42,10 +42,9 @@ export function BlogPostDetail({ post }: { post: BlogPost }) {
         </header>
 
         <div className="relative mb-10 aspect-[16/9] w-full overflow-hidden bg-muted">
-          <Image
+          <ShimmerImage
             src={post.image}
             alt={post.title}
-            fill
             priority
             className="object-cover"
           />
