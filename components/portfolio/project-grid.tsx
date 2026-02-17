@@ -37,7 +37,7 @@ const projects = [
     description: "A lightweight web platform designed to help developers, designers, and product-minded creatives find partners for personal side projects.",
     techStack: ["Java", "Spring Boot", "React", "Next.js", "PostgreSQL"],
     image: "/projects/giggles-main.jpg",
-    demoUrl: "#",
+    demoUrl: "https://giggles-frontend.vercel.app/",
     githubUrl: "#",
     content: {
       sections: [
