@@ -5,8 +5,8 @@ export function PortfolioHeader() {
         Portfolio
       </h1>
       <p className="mt-3 max-w-xl font-serif text-lg leading-relaxed text-muted-foreground">
-        A collection of projects I have built, from open source tools to
-        full-stack applications.
+        A collection of projects I have built, from games to
+        web applications.
       </p>
     </header>
   )
