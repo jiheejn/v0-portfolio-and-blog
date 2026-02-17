@@ -1,5 +1,5 @@
-import Image from "next/image"
 import { Github, Linkedin } from "lucide-react"
+import { ShimmerImage } from "@/components/ui/shimmer-image"
 
 const socialLinks = [
   { name: "GitHub", icon: Github, href: "#" },
@@ -10,12 +10,11 @@ export function AboutHeader() {
   return (
     <div className="flex flex-col items-center text-center">
       <div className="relative h-40 w-40 overflow-hidden rounded-full bg-muted">
-        <Image
+        <ShimmerImage
           src="profile.png"
           alt="Jihee Jeon"
-          fill
-          className="object-cover"
           priority
+          className="object-cover"
         />
       </div>
       <h1 className="mt-6 font-sans text-2xl font-bold tracking-tight text-foreground">
