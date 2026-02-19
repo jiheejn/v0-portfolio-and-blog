@@ -23,7 +23,7 @@ const projects = [
     githubUrl: "#",
     content: {
       sections: [
-        { type: "image" as const, content: "placeholder.jpg" },
+        { type: "image" as const, content: "/projects/personal-blog-main.jpg" },
         {
           type: "text" as const,
           content: `## Overview\n\nThis project was created as a fast, first version of my personal blog and portfolio using v0, an AI-powered UI prototyping tool by Vercel.\n\nThe focus was on clarity, structure, and publishing rather than feature complexity or custom implementation.\n\n## My Focus\n\n- Adapting and refining AI-generated layouts to fit my content and goals\n- Adjusting design details, structure, and copy for clarity and usability\n- Fast iteration from idea to a published site\n\n## Why it matters\n\nThis project reflects my approach to building: choosing the right tools, shipping efficiently, and focusing on communication and iteration over technical complexity when appropriate.`
@@ -41,7 +41,7 @@ const projects = [
     githubUrl: "#",
     content: {
       sections: [
-        { type: "image" as const, content: "placeholder.jpg" },
+        { type: "image" as const, content: "/projects/giggles-main.jpg" },
         {
           type: "text" as const,
           content: `## Project Overview\n\nGiggles is a lightweight web platform designed to help developers, designers, and product-minded creatives find partners for personal side projects. The goal was to create an easy and approachable space where people can connect based on the roles and skills they're looking for, without the friction of complex platforms.\n\n## Key Idea\n\nMany side projects fail not because of ideas, but because people lack the right collaborators. Giggles focuses on making it simple to find project partners by role and tech focus, encouraging small teams to grow together through hands-on projects.\n\n## Core Features\n\n- Browse and post side project ideas\n- Filter projects by required role (developer, designer, PM, etc.)\n- Filter by technology stack to quickly find relevant matches\n\nReal-time chat and language-based filtering are planned features for future iterations.\n\n## My Role & Responsibilities\n\nRole: Concept, Design & Full-Stack Development\n\nThis was my first personal web project after completing an additional semester of computer science courses at university. I planned and developed the project independently, aiming to experience the entire web development process at a manageable scale.\n\n### What I worked on\n\n- Defined the product concept and feature scope\n- Designed the UI/UX and created wireframes and layouts\n- Implemented a RESTful backend using Spring Boot and SQL\n- Connected frontend and backend into a functional web application\n- Set up the project using Docker for a structured development environment\n\n## Learning Focus\n\nRather than building as fast as possible, I focused on learning unfamiliar concepts properly and applying them step by step. Through this project, I gained hands-on experience with RESTful APIs, backend architecture, databases, and basic deployment workflows. It was also my first time designing a web interface, during which I learned to use Figma as part of the design process.\n\n## Timeline\n\nDevelopment period: 3 months\n\nThe project prioritized learning and understanding the full development lifecycle over speed, making it a valuable foundation for future, more complex web projects.`
@@ -54,14 +54,14 @@ const projects = [
     title: "GobboVR",
     description: "A fantasy VR adventure game developed by a team of five during a three-week game jam, exploring VR-native mechanics such as spatial combat and movement.",
     techStack: ["Unity", "C#", "Blender", "Github"],
-    image: "gobbovr-main.png",
+    image: "/projects/gobbovr-main.png",
     demoUrl: "#",
     githubUrl: "#",
     pdfUrl: "/pdfs/gobbovr.pdf",
     itchUrl: "",
     content: {
       sections: [
-        { type: "image" as const, content: "gobbovr-main.png" },
+        { type: "image" as const, content: "/projects/gobbovr-main.png" },
         {
           type: "text" as const,
           content: `## Overview\n\nGobboVR is a fantasy VR adventure game developed by a team of five during a three-week game jam.\n\nThe project explored VR-native mechanics such as spatial combat and movement, focusing on immersion and physical interaction.\n\n## My Role\n\nRole: Game Design & Technical Development\n\nI worked across game design and development, helping shape VR-specific mechanics and interactions. My focus was on translating design ideas into intuitive, physical experiences that work naturally in virtual reality.\n\n## Responsibilities\n\n- Co-designed and implemented core VR gameplay systems\n- Worked on interaction and movement mechanics tailored to VR\n- Contributed to VR-friendly UI and interaction design\n- Supported environment design with performance-aware assets\n- Collaborated closely with the team to scope and refine features within a short timeframe\n\nThis project deepened my understanding of VR design constraints and showed me how important clear interaction design and focused scoping are when building immersive experiences under tight deadlines.`
@@ -74,14 +74,14 @@ const projects = [
     title: "RamBuz",
     description: "A colorful 3D action high-score game developed by a team of five students at HTW Berlin, focused on fast, satisfying gameplay and strong visual feedback.",
     techStack: ["Unity", "C#", "Blender", "Github"],
-    image: "rambuz-main.png",
+    image: "/projects/rambuz-main.png",
     demoUrl: "#",
     githubUrl: "#",
     pdfUrl: "/pdfs/rambuz.pdf",
     itchUrl: "https://lulujuga.itch.io/rambuz",
     content: {
       sections: [
-        { type: "image" as const, content: "rambuz-main.png" },
+        { type: "image" as const, content: "/projects/rambuz-main.png" },
         {
           type: "text" as const,
           content: `## Overview\n\nRAMBUZ is a colorful 3D action high-score game developed by a team of five students at HTW Berlin. The project focused on fast, satisfying gameplay, strong visual feedback, and a playful, accessible game feel.\n\n## Role: Game Design & Technical Development\n\nI was involved in multiple parts of the project, from game design decisions to technical implementation. I worked closely with the team to shape core mechanics, support the overall game feel, and help turn design ideas into a playable experience.\n\n## Responsibilities\n\n- Contributed to core gameplay mechanics and overall game feel\n- Participated in technical problem-solving during development\n- Supported visual and interaction design to ensure clear player feedback\n- Collaborated closely with team members across design and development\n\nThis project strengthened my interest in being involved across different stages of development and working closely with others to refine ideas through iteration and playtesting.`
@@ -94,14 +94,14 @@ const projects = [
     title: "Super Position",
     description: "A sci-fi exploration 2D game where players manipulate the environment itself to progress, focused on spatial interaction and translating abstract ideas into playable systems.",
     techStack: ["Unity", "C#", "Procreate", "Github"],
-    image: "superposition-main.png",
+    image: "/projects/superposition-main.png",
     demoUrl: "#",
     githubUrl: "#",
     pdfUrl: "/pdfs/superposition.pdf",
     itchUrl: "",
     content: {
       sections: [
-        { type: "image" as const, content: "superposition-main.png" },
+        { type: "image" as const, content: "/projects/superposition-main.png" },
         {
           type: "text" as const,
           content: `## Overview\n\nSuper Position is a sci-fi exploration 2D game where players manipulate the environment itself to progress. The project focused on spatial interaction, experimentation, and translating abstract ideas into playable systems.\n\n## Role: Game Design & Technical Development\n\nI worked across game design and development, focusing on building interactive systems and shaping how players explore and interact with the world. My role sat between design ideas and technical implementation.\n\n## Responsibilities\n\n- Designed and implemented core interaction systems\n- Developed gameplay-supporting systems such as inventory, dialogue, and menus\n- Built environment interactions that respond directly to player input\n- Contributed to UI, visual design, and overall game atmosphere\n- Worked closely with the team to iterate on mechanics and usability\n\nThis project highlighted the gap between developer logic and player logic, and taught me the importance of testing, observation, and iteration to improve clarity and usability.`
