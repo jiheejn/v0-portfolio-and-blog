@@ -9,6 +9,7 @@ interface ShimmerImageProps {
   alt: string
   fill?: boolean
   priority?: boolean
+  sizes?: string
   className?: string
 }
 
@@ -17,6 +18,7 @@ export function ShimmerImage({
   alt,
   fill = true,
   priority = false,
+  sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
   className = "",
 }: ShimmerImageProps) {
   const [isLoaded, setIsLoaded] = useState(false)
@@ -37,6 +39,7 @@ export function ShimmerImage({
           alt={alt}
           fill={fill}
           priority={priority}
+          sizes={sizes}
           className={className}
           onLoad={() => setIsLoaded(true)}
         />
