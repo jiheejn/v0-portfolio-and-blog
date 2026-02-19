@@ -68,7 +68,15 @@ export function BlogPostDetail({ post }: { post: BlogPost }) {
               return (
                 <ul key={index} className="list-disc space-y-1.5 pl-5 font-serif leading-relaxed text-muted-foreground">
                   {items.map((item, i) => (
-                    <li key={i}>{item.replace("- ", "")}</li>
+                    <li key={i}>
+                      {item.replace("- ", "").split(/(\*\*[^*]+\*\*)/).map((part, j) =>
+                        part.startsWith("**") && part.endsWith("**") ? (
+                          <strong key={j} className="font-semibold text-foreground">{part.slice(2, -2)}</strong>
+                        ) : (
+                          part
+                        )
+                      )}
+                    </li>
                   ))}
                 </ul>
               )
@@ -79,18 +87,26 @@ export function BlogPostDetail({ post }: { post: BlogPost }) {
                 key={index}
                 className="font-serif text-base leading-relaxed text-muted-foreground"
               >
-                {paragraph.split(/(`[^`]+`)/).map((part, i) =>
-                  part.startsWith("`") && part.endsWith("`") ? (
-                    <code
-                      key={i}
-                      className="rounded bg-secondary px-1.5 py-0.5 font-mono text-sm text-secondary-foreground"
-                    >
-                      {part.slice(1, -1)}
-                    </code>
-                  ) : (
-                    part
-                  )
-                )}
+                {paragraph.split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((part, i) => {
+                  if (part.startsWith("`") && part.endsWith("`")) {
+                    return (
+                      <code
+                        key={i}
+                        className="rounded bg-secondary px-1.5 py-0.5 font-mono text-sm text-secondary-foreground"
+                      >
+                        {part.slice(1, -1)}
+                      </code>
+                    )
+                  }
+                  if (part.startsWith("**") && part.endsWith("**")) {
+                    return (
+                      <strong key={i} className="font-semibold text-foreground">
+                        {part.slice(2, -2)}
+                      </strong>
+                    )
+                  }
+                  return part
+                })}
               </p>
             )
           })}
