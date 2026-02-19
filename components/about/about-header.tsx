@@ -11,7 +11,7 @@ export function AboutHeader() {
     <div className="flex flex-col items-center text-center">
       <div className="relative h-40 w-40 overflow-hidden rounded-full bg-muted">
         <ShimmerImage
-          src="profile.png"
+          src="/profile.png"
           alt="Jihee Jeon"
           priority
           className="object-cover"
