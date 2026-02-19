@@ -133,7 +133,7 @@ export function ProjectGrid() {
               <ShimmerImage
                 src={project.image || "/placeholder.svg"}
                 alt={project.title}
-                priority={project.id === 1}
+                priority={project.id <= 3}
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
