@@ -9,7 +9,7 @@ export default function BlogPage() {
   const [activeTag, setActiveTag] = useState<string | null>(null)
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
+    <div className="mx-auto max-w-4xl px-6 py-12">
       <BlogHeader />
       <div className="mt-12 flex flex-col gap-16 lg:flex-row">
         <div className="flex-1">
