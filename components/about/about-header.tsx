@@ -2,7 +2,7 @@ import { Github, Linkedin } from "lucide-react"
 import { ShimmerImage } from "@/components/ui/shimmer-image"
 
 const socialLinks = [
-  { name: "GitHub", icon: Github, href: "#" },
+  { name: "GitHub", icon: Github, href: "https://github.com/jiheejn/" },
   { name: "LinkedIn", icon: Linkedin, href: "#" },
 ]
 
