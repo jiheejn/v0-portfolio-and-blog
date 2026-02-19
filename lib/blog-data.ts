@@ -18,7 +18,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "How I used v0 to quickly scaffold a portfolio and blog site, then refined it into something personal and clear.",
     tags: ["v0"],
-    image: "/posts/v0.png",
+    image: "/posts/v0.avif",
     content: `When I decided to build my personal website, I didn't want just a blog.
 
 I wanted a single space that could clearly present:
