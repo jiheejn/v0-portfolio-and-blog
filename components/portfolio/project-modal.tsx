@@ -1,7 +1,7 @@
 "use client"
 
-import Image from "next/image"
-import { X, ExternalLink, Github } from "lucide-react"
+import { X, ExternalLink, Github, FileText, Gamepad2 } from "lucide-react"
+import { ShimmerImage } from "@/components/ui/shimmer-image"
 import {
   Dialog,
   DialogContent,
@@ -11,6 +11,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 interface Project {
   id: number
@@ -20,6 +26,8 @@ interface Project {
   image: string
   demoUrl: string
   githubUrl: string
+  pdfUrl?: string
+  itchUrl?: string
   content?: {
     sections: Array<{
       type: "image" | "text"
@@ -40,8 +48,8 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
   // Default content sections if not provided
   const sections = project.content?.sections || [
     { type: "image" as const, content: project.image },
-    { 
-      type: "text" as const, 
+    {
+      type: "text" as const,
       content: `## Overview\n\n${project.description}\n\n## Tech Stack\n\nThis project was built using ${project.techStack.join(", ")}.\n\n## Key Features\n\n- Modern, responsive design\n- Optimized performance\n- Clean, maintainable code architecture\n- Comprehensive documentation`
     },
     { type: "image" as const, content: project.image },
@@ -55,7 +63,7 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogPortal>
         <DialogOverlay className="bg-black/60" />
-        <DialogContent 
+        <DialogContent
           showCloseButton={false}
           aria-describedby={undefined}
           className="fixed left-1/2 top-1/2 z-50 flex h-[90vh] w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-none border border-border bg-background p-0 shadow-2xl gap-0"
@@ -67,17 +75,56 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
             </DialogTitle>
             <div className="flex items-center gap-3">
               <Button asChild size="sm" className="font-sans text-xs">
-                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
-                  Live Demo
-                </a>
+                {project.pdfUrl ? (
+                  <a href={project.pdfUrl} target="_blank" rel="noopener noreferrer">
+                    <FileText className="mr-1.5 h-3.5 w-3.5" />
+                    Details
+                  </a>
+                ) : (
+                  <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+                    Live Demo
+                  </a>
+                )}
               </Button>
-              <Button asChild variant="outline" size="sm" className="bg-transparent font-sans text-xs">
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                  <Github className="mr-1.5 h-3.5 w-3.5" />
-                  GitHub
-                </a>
-              </Button>
+              {project.itchUrl !== undefined ? (
+                project.itchUrl ? (
+                  <Button asChild variant="outline" size="sm" className="bg-transparent font-sans text-xs">
+                    <a href={project.itchUrl} target="_blank" rel="noopener noreferrer">
+                      <Gamepad2 className="mr-1.5 h-3.5 w-3.5" />
+                      Itch.io
+                    </a>
+                  </Button>
+                ) : (
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <span>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled
+                            className="bg-transparent font-sans text-xs"
+                          >
+                            <Gamepad2 className="mr-1.5 h-3.5 w-3.5" />
+                            Itch.io
+                          </Button>
+                        </span>
+                      </TooltipTrigger>
+                      <TooltipContent side="bottom">
+                        <p>Currently not available</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                )
+              ) : (
+                <Button asChild variant="outline" size="sm" className="bg-transparent font-sans text-xs">
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                    <Github className="mr-1.5 h-3.5 w-3.5" />
+                    GitHub
+                  </a>
+                </Button>
+              )}
               <DialogClose className="ml-2 p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
                 <X className="h-5 w-5" />
                 <span className="sr-only">Close</span>
@@ -92,10 +139,9 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
                 <div key={index}>
                   {section.type === "image" ? (
                     <div className="relative aspect-video w-full bg-muted">
-                      <Image
+                      <ShimmerImage
                         src={section.content || "/placeholder.svg"}
                         alt={`${project.title} screenshot`}
-                        fill
                         className="object-cover"
                       />
                     </div>

@@ -18,7 +18,7 @@ export function Navigation() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="font-sans text-lg font-semibold tracking-tight text-foreground">
           JIHEEJN
         </Link>
@@ -59,7 +59,7 @@ export function Navigation() {
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
         <div className="border-t border-border md:hidden">
-          <ul className="mx-auto max-w-5xl px-6 py-4">
+          <ul className="mx-auto max-w-6xl px-6 py-4">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link

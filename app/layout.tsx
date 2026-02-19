@@ -9,9 +9,9 @@ const _inter = Inter({ subsets: ["latin"] });
 const _lora = Lora({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Jihee Jeon | Developer & Writer',
-  description: 'Personal portfolio and blog of Jihee Jeon - Frontend Developer, Tech Writer, and Design Enthusiast',
-  generator: 'v0.app',
+  title: 'Jihee Jeon | Game Design & Web Development',
+  description: 'Personal portfolio and blog of Jihee Jeon - Game Design, Web Development, and Creative Projects',
+  generator: 'v0',
   icons: {
     icon: [
       {

@@ -1,33 +1,20 @@
 const skills = {
   "Languages & Frameworks": [
-    "TypeScript",
-    "JavaScript",
+    "Java",
+    "Spring Boot",
     "React",
     "Next.js",
-    "Node.js",
-    "Python",
+    "C#",
   ],
-  "Styling & Design": [
-    "Tailwind CSS",
-    "CSS-in-JS",
+  "Design Tools": [
     "Figma",
-    "Design Systems",
-    "Responsive Design",
+    "Photoshop",
+    "Procreate",
+    "Blender",
   ],
-  "Tools & Platforms": [
-    "Git",
-    "Vercel",
-    "AWS",
-    "PostgreSQL",
-    "Prisma",
-    "Docker",
-  ],
-  "Practices": [
-    "Accessibility",
-    "Performance",
-    "Testing",
-    "CI/CD",
-    "Agile",
+  "Game Development": [
+    "Unity",
+    "Unreal",
   ],
 }
 
