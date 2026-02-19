@@ -52,6 +52,17 @@ export function BlogPostDetail({ post }: { post: BlogPost }) {
 
         <div className="space-y-6">
           {paragraphs.map((paragraph, index) => {
+            if (paragraph.startsWith("### ")) {
+              return (
+                <h3
+                  key={index}
+                  className="mt-8 mb-3 font-sans text-lg font-semibold tracking-tight text-foreground"
+                >
+                  {paragraph.replace("### ", "")}
+                </h3>
+              )
+            }
+
             if (paragraph.startsWith("## ")) {
               return (
                 <h2
