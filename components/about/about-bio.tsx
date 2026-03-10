@@ -9,10 +9,9 @@ export function AboutBio() {
           {"I'm a Game Design student at HTW Berlin who enjoys shaping projects from the initial idea to a finished product. I'm especially motivated by being involved in the entire development process from concept and design to implementation and refinement."}
         </p>
         <p>
-          {"Alongside game development, I've recently started exploring web development through self-study and computer science courses at university. This helped me approach development in a more structured way, and I'm continuously building on this foundation through practice and new projects."}
-        </p>
+Alongside game development, I've recently started exploring UI/UX design and web development through self-study and computer science courses at university. This has helped me approach design with a more structured and logical mindset, and I'm continuously building on this foundation through practice and new projects.        </p>
         <p>
-          I value learning through hands-on work and enjoy growing in teams that value communication and ownership. Outside of development, I enjoy drawing, anime, music, and long walks. I also enjoy climbing and running regularly, which helps me stay focused and consistent.
+          I value learning through hands-on work and enjoy growing in teams that value communication and ownership. Outside of work, I stay active through drawing, music, climbing, and running.
         </p>
         <p>
           {"I'm currently seeking a mandatory internship where I can contribute to real projects, learn from experienced teams. I'm excited to learn wherever I can add value."}
