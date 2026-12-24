@@ -74,7 +74,7 @@
 .cardText { position:absolute; left:6%; top:44%; transform:translateY(-50%); display:grid; gap:2.3cqw; color:#101522; max-width:34%; pointer-events:none }
 .cardText strong { font-size:8.15cqw; line-height:1.2; font-weight:700; letter-spacing:-.07em }
 .tile[data-id=hatch] strong { font-size:9.9cqw; letter-spacing:-.055em }
-.cardText span { color:#353648; line-height:1.55; letter-spacing:-.035em; font-size:max(14px,2.87cqw); text-wrap:balance; max-width:30cqw }
+.cardText span { color:#353648; line-height:1.55; letter-spacing:-.035em; font-size:clamp(.75rem, 3.72cqw, max(.875rem, 2.87cqw)); white-space:pre }
 .tile[data-group=Game] { position:relative }
 .gameButton { display:block; width:100%; text-align:left; border-radius:inherit }
 .gameButton:focus-visible .art img { transform:scale(1.05) }
@@ -169,7 +169,7 @@
 }
 @media(max-width:490px) {
   .wordmark span { display:none }
-  .cardText span { font-size:clamp(.85rem,3.3cqw,1rem); max-width:36cqw }
+
   .about section:first-of-type dl { grid-template-columns:1fr; gap:4px }
   .about section:first-of-type dd:not(:last-child) { margin-bottom:12px }
 }

@@ -15,8 +15,8 @@ type Product = Project & { group: "Product"; first: number; last: number }
 type Game = Project & { group: "Game"; rolePage: number; play?: string }
 
 const works: (Product | Game)[] = [
-  { id: "mureung", title: "무릉도원", group: "Product", description: "시간 조율을 줄인 동네 나눔 앱", first: 4, last: 14 },
-  { id: "hatch", title: "Hatch", group: "Product", description: "할 일을 마치면 알이 부화하는 플래너", first: 15, last: 24 },
+  { id: "mureung", title: "무릉도원", group: "Product", description: "빠르고 간편하게\n우리 동네 나눔 플랫폼", first: 4, last: 14 },
+  { id: "hatch", title: "Hatch", group: "Product", description: "캐릭터 도감을 채우는\n가챠 플래너", first: 15, last: 24 },
   { id: "superposition", title: "Super Position", group: "Game", rolePage: 25, description: "SF 탐색 액션 게임" },
   { id: "gobbovr", title: "Gobbo VR", group: "Game", rolePage: 26, description: "VR 판타지 어드벤처" },
   { id: "rambuz", title: "RAMBUZ", group: "Game", rolePage: 27, description: "3D 레이싱 액션 게임", play: "https://lulujuga.itch.io/rambuz" },
