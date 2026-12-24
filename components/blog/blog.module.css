@@ -1,0 +1,112 @@
+.index, .post {
+  width: var(--width);
+  margin-inline: auto;
+  padding: clamp(40px, 4.8vw, 86px) 0 clamp(72px, 8vw, 132px);
+  overflow-wrap: anywhere;
+}
+.heading, .topLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.heading { align-items: flex-end; flex-wrap: wrap; margin-bottom: clamp(32px, 3.5vw, 64px) }
+.intro h1 {
+  font-size: clamp(4.5rem, 7.8vw, 8.5rem);
+  font-weight: 400;
+  letter-spacing: -.047em;
+  line-height: 1.14;
+  margin: 0 0 .18em -.054em;
+}
+.intro p, .excerpt { font-size: clamp(1rem, 1.27vw, 1.26rem); color: var(--dim); line-height: 1.68 }
+.intro p { color: #cdd2dd; text-wrap: pretty }
+.row + .row { margin-top: clamp(32px, 4vw, 64px); padding-top: clamp(32px, 4vw, 64px); border-top: 1px solid var(--line) }
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+  gap: clamp(32px, 4.7vw, 92px);
+  align-items: center;
+  border-radius: 16px;
+}
+.cover {
+  border-radius: 16px;
+  aspect-ratio: 2/1;
+  overflow: hidden;
+  background: #11141d;
+  box-shadow: inset 0 0 0 1px #ffffff1a;
+  isolation: isolate;
+}
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .72s cubic-bezier(.17,.84,.35,1);
+}
+.cover[data-v0=true] {
+  background:
+    radial-gradient(ellipse 79% 108% at 94% 112%, #2259bb 0%, #102658aa 38%, transparent 76%),
+    radial-gradient(ellipse 83% 108% at 6% -18%, #203f82 0%, #0c1632 48%, transparent 81%),
+    #040710;
+}
+.cover[data-v0=true] img { mix-blend-mode: screen }
+.story:is(:hover,:focus-visible) .cover img { transform: scale(1.05) }
+.story:is(:hover,:focus-visible) h2 { color: var(--blue) }
+.tags { color: var(--blue); font-size: 1rem; font-weight: 700; letter-spacing: -.015em }
+.summary h2, .post h1, .prose h2, .prose h3 {
+  color: var(--text);
+  font-weight: 700;
+  text-wrap: balance;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+.summary h2 { margin: .28em 0 .42em; font-size: clamp(2rem, 3.12vw, 3.35rem); transition: color .2s }
+.excerpt { text-wrap: pretty; max-width: 52ch }
+.byline { display: flex; align-items: center; gap: 12px; font-size: .96rem; margin-top: clamp(18px, 1.95vw, 32px) }
+.byline img { width: 36px; height: 36px; object-fit: cover; border-radius: 50% }
+.byline time { color: var(--dim); padding-left: 14px; border-left: 1px solid #484b56; line-height: 1.05 }
+.post { max-width: 880px; padding-top: clamp(32px, 4vw, 68px) }
+.post h1 { margin: .6em 0 .35em; font-size: clamp(2.8rem, 4.8vw, 4.3rem); line-height: 1.1; letter-spacing: -.047em }
+.post .excerpt { color: #bec4d1; font-size: clamp(1.12rem, 1.53vw, 1.34rem); max-width: 66ch }
+.post .cover { margin-block: clamp(30px, 3vw, 48px) clamp(40px, 4.4vw, 76px) }
+.back { color: var(--dim); display: inline-flex; align-items: center; gap: 10px; font-size: 1rem; min-height: 40px }
+.back:hover, .back:focus-visible { color: var(--blue) }
+.prose {
+  color: #ccd2df;
+  max-width: 700px;
+  margin-inline: auto;
+  font-size: 1.125rem;
+  letter-spacing: -.008em;
+  line-height: 1.82;
+}
+.prose p + p, .prose ul + p { margin-top: 1.05em }
+.prose h2 { margin: 2.35em 0 .85em; font-size: clamp(1.62rem, 2.6vw, 2.15rem) }
+.prose h3 { margin: 1.9em 0 .65em; font-size: 1.38rem }
+.prose ul { list-style: disc; padding-left: 1.25em; margin: .65em 0 1.65em }
+.prose li { padding-left: .25em; margin: .25em 0 }
+.prose li::marker { color: var(--blue) }
+.prose strong { color: var(--text); font-weight: 700 }
+.prose code { color: #bbd6ff; background: #101928; border-radius: 4px; padding: .12em .35em; font-size: .9em }
+.prose footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 52px }
+
+@media (max-width: 1050px) {
+  .story { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4vw }
+  .story .cover { aspect-ratio: 1.45 }
+  .story .cover[data-v0=true] img { object-fit: contain }
+  .intro { flex: 1 1 23rem }
+}
+@media (max-width: 760px) {
+  .index, .post { padding-block: 30px 58px }
+  .intro { flex: none; width: 100% }
+  .intro h1 { font-size: min(17vw, 6rem) }
+  .heading { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; margin-bottom: 20px; gap: 22px }
+  .story { grid-template-columns: minmax(0, 1fr); gap: 18px }
+  .cover, .story .cover { border-radius: 12px; aspect-ratio: 2 }
+  .summary h2 { font-size: clamp(1.78rem, 6.9vw, 2.7rem) }
+  .byline { font-size: .9rem; gap: 10px }
+  .byline time { padding-left: 10px }
+  .post h1 { font-size: clamp(2.05rem, 8.55vw, 3.75rem); line-height: 1.15 }
+  .post .excerpt { font-size: 1.06rem }
+  .prose { font-size: 1.06rem; line-height: 1.75 }
+  .prose h2 { margin-top: 1.9em }
+}

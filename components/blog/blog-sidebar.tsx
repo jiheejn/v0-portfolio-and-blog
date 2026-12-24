@@ -1,50 +1,26 @@
-"use client"
+import { blogPosts } from "@/lib/blog-data"
+import folio from "@/components/portfolio/folio.module.css"
 
-const tags = [
-  { name: "v0", count: 1 },
-]
+const tags = new Map<string, number>()
+for (const { tags: names } of blogPosts) {
+  for (const tag of names) tags.set(tag, (tags.get(tag) ?? 0) + 1)
+}
 
-interface BlogSidebarProps {
+interface BlogFiltersProps {
   activeTag: string | null
   onTagSelect: (tag: string | null) => void
 }
 
-export function BlogSidebar({ activeTag, onTagSelect }: BlogSidebarProps) {
+export function BlogFilters({ activeTag, onTagSelect }: BlogFiltersProps) {
   return (
-    <div className="sticky top-24">
-      <section>
-        <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-          Tags
-        </h3>
-        <ul className="mt-4 space-y-2">
-          <li>
-            <button
-              onClick={() => onTagSelect(null)}
-              className={`font-sans text-sm transition-colors ${
-                activeTag === null
-                  ? "font-semibold text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              All
-            </button>
-          </li>
-          {tags.map((tag) => (
-            <li key={tag.name}>
-              <button
-                onClick={() => onTagSelect(activeTag === tag.name ? null : tag.name)}
-                className={`font-sans text-sm transition-colors ${
-                  activeTag === tag.name
-                    ? "font-semibold text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {tag.name} <span className="text-muted-foreground">({tag.count})</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <div className={folio.filters} role="group" aria-label="Tags">
+      <button type="button" aria-pressed={activeTag === null} onClick={() => onTagSelect(null)}>All</button>
+      {Array.from(tags, ([name, count]) => (
+        <button key={name} type="button" aria-pressed={activeTag === name}
+          onClick={() => onTagSelect(activeTag === name ? null : name)}>
+          {name} ({count})
+        </button>
+      ))}
     </div>
   )
 }

@@ -1,24 +1,30 @@
-import { ShimmerImage } from "@/components/ui/shimmer-image"
+import type { BlogPost } from "@/lib/blog-data"
+import styles from "./blog.module.css"
 
 export function BlogHeader() {
   return (
-    <header className="flex items-center gap-6 border-b border-border pb-8">
-      <div className="relative size-[132px] shrink-0 overflow-hidden rounded-full bg-muted">
-        <ShimmerImage
-          src="/profile.png"
-          alt="Jihee Jeon"
-          priority
-          className="object-cover"
-        />
-      </div>
-      <div>
-        <h1 className="font-sans text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-          Jihee Jeon
-        </h1>
-        <p className="mt-2 max-w-xl font-serif text-lg leading-relaxed text-muted-foreground">
-          Game and web development student, sharing what I learn and think as I grow.
-        </p>
-      </div>
-    </header>
+    <div className={styles.intro}>
+      <h1>Blog</h1>
+      <p>Game and web development student, sharing what I learn and think as I grow.</p>
+    </div>
+  )
+}
+
+export function PostCover({ post, priority = false }: { post: BlogPost, priority?: boolean }) {
+  return (
+    <div className={styles.cover} data-v0={post.image === "/posts/v0.avif"}>
+      <img src={post.image || "/placeholder.svg"} alt="" width="1080" height="540"
+        loading={priority ? "eager" : "lazy"} />
+    </div>
+  )
+}
+
+export function PostByline({ post }: { post: BlogPost }) {
+  return (
+    <div className={styles.byline}>
+      <img src="/profile.png" alt="" width="40" height="40" />
+      <span>Jihee Jeon</span>
+      <time>{post.date}</time>
+    </div>
   )
 }

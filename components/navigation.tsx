@@ -1,84 +1,31 @@
-"use client"
+import { Mail } from "lucide-react"
+import styles from "./portfolio/folio.module.css"
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
-import { useState } from "react"
-import { cn } from "@/lib/utils"
+export const email = "jiheejn@gmail.com"
+export const blogHref = "/blog"
+const pages = [
+  { key: "work", label: "Work", href: "/" },
+  { key: "about", label: "About", href: "/about" },
+  { key: "blog", label: "Blog", href: blogHref },
+] as const
 
-const navItems = [
-  { href: "/", label: "Blog" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/about", label: "About" },
-]
+export type Section = (typeof pages)[number]["key"]
 
-export function Navigation() {
-  const pathname = usePathname()
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
+export function Navigation({ active }: { active: Section }) {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="font-sans text-lg font-semibold tracking-tight text-foreground">
-          JIHEEJN
-        </Link>
-
-        {/* Desktop Navigation */}
-        <ul className="hidden items-center gap-8 md:flex">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className={cn(
-                  "font-sans text-sm font-medium transition-colors hover:text-foreground",
-                  pathname === item.href
-                    ? "text-foreground"
-                    : "text-muted-foreground"
-                )}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-        >
-          {mobileMenuOpen ? (
-            <X className="h-5 w-5 text-foreground" />
-          ) : (
-            <Menu className="h-5 w-5 text-foreground" />
-          )}
-        </button>
+    <header className={styles.nav}>
+      <a className={styles.wordmark} href="/" aria-label="Jihee Jeon 포트폴리오">
+        <img src="/folio/mark.png" alt="" width="43" height="29" />
+        <span>JIHEEJN</span>
+      </a>
+      <nav aria-label="주 메뉴">
+        {pages.map(({ key, label, href }) => (
+          <a key={key} href={href} aria-current={key === active ? "page" : undefined}>{label}</a>
+        ))}
+        <a className={styles.contact} href={"mailto:" + email} aria-label="전지희에게 이메일 보내기">
+          <Mail size={17} strokeWidth={1.7} aria-hidden /><span>Contact</span>
+        </a>
       </nav>
-
-      {/* Mobile Navigation */}
-      {mobileMenuOpen && (
-        <div className="border-t border-border md:hidden">
-          <ul className="mx-auto max-w-6xl px-6 py-4">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={cn(
-                    "block py-2 font-sans text-sm font-medium transition-colors hover:text-foreground",
-                    pathname === item.href
-                      ? "text-foreground"
-                      : "text-muted-foreground"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </header>
   )
 }

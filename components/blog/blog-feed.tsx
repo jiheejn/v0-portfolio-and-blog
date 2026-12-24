@@ -1,67 +1,36 @@
 "use client"
 
-import { useMemo } from "react"
-import Link from "next/link"
-import { motion, AnimatePresence } from "framer-motion"
+import { useState } from "react"
 import { blogPosts } from "@/lib/blog-data"
-import { ShimmerImage } from "@/components/ui/shimmer-image"
+import { BlogHeader, PostByline, PostCover } from "./blog-header"
+import { BlogFilters } from "./blog-sidebar"
+import styles from "./blog.module.css"
 
-export function BlogFeed({ activeTag }: { activeTag: string | null }) {
-  const filteredPosts = useMemo(() => {
-    if (!activeTag) return blogPosts
-    return blogPosts.filter((post) => post.tags.includes(activeTag))
-  }, [activeTag])
+export function BlogFeed() {
+  const [tag, setTag] = useState<string | null>(null)
+  const posts = tag ? blogPosts.filter(post => post.tags.includes(tag)) : blogPosts
 
   return (
-    <div>
-      <div className="divide-y divide-border">
-        <AnimatePresence mode="popLayout">
-          {filteredPosts.map((post) => (
-            <motion.article
-              key={post.id}
-              layout
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="group py-6 first:pt-0"
-            >
-              <Link href={`/blog/${post.slug}`} className="flex items-start justify-between gap-6">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <time className="font-sans text-sm text-muted-foreground">
-                      {post.date}
-                    </time>
-                    <div className="flex gap-1.5">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded bg-secondary px-2 py-0.5 font-sans text-xs text-secondary-foreground"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <h2 className="mt-2 font-sans text-xl font-semibold leading-tight text-foreground group-hover:underline">
-                    {post.title}
-                  </h2>
-                  <p className="mt-2 line-clamp-2 font-serif text-base leading-relaxed text-muted-foreground">
-                    {post.excerpt}
-                  </p>
-                </div>
-                <div className="relative w-32 shrink-0 overflow-hidden bg-muted aspect-[4/3] md:w-44">
-                  <ShimmerImage
-                    src={post.image || "/placeholder.svg"}
-                    alt=""
-                    className="object-cover"
-                  />
-                </div>
-              </Link>
-            </motion.article>
-          ))}
-        </AnimatePresence>
+    <section lang="en" className={styles.index}>
+      <header className={styles.heading}>
+        <BlogHeader />
+        <BlogFilters activeTag={tag} onTagSelect={setTag} />
+      </header>
+      <div aria-live="polite">
+        {posts.map((post, i) => (
+          <article key={post.slug} className={styles.row}>
+            <a href={`/blog/${post.slug}`} className={styles.story}>
+              <PostCover post={post} priority={i === 0} />
+              <div className={styles.summary}>
+                <p className={styles.tags}>{post.tags.join(" · ")}</p>
+                <h2>{post.title}</h2>
+                <p className={styles.excerpt}>{post.excerpt}</p>
+                <PostByline post={post} />
+              </div>
+            </a>
+          </article>
+        ))}
       </div>
-    </div>
+    </section>
   )
 }

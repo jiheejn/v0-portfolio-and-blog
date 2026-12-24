@@ -1,12 +1,7 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Inter, Lora } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import { Navigation } from '@/components/navigation'
 import './globals.css'
-
-const _inter = Inter({ subsets: ["latin"] });
-const _lora = Lora({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: 'Jihee Jeon | Game Design & Web Development',
@@ -38,8 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="font-serif antialiased">
-        <Navigation />
+      <body className="antialiased">
         <main className="min-h-screen">
           {children}
         </main>

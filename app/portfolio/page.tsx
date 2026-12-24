@@ -1,13 +1,12 @@
-import { PortfolioHeader } from "@/components/portfolio/portfolio-header"
-import { ProjectGrid } from "@/components/portfolio/project-grid"
+import type { Metadata } from "next"
+import { PortfolioFrame } from "@/components/portfolio/frame"
+import { Portfolio } from "@/components/portfolio/showcase"
+
+export const metadata: Metadata = {
+  title: "Jihee Jeon | Product Design",
+  description: "전지희의 프로덕트 디자인 포트폴리오. 무릉도원, Hatch, 그리고 세 편의 게임을 소개합니다.",
+}
 
 export default function PortfolioPage() {
-  return (
-    <div className="mx-auto max-w-6xl px-6 py-12">
-      <PortfolioHeader />
-      <div className="mt-12">
-        <ProjectGrid />
-      </div>
-    </div>
-  )
+  return <PortfolioFrame active="work"><Portfolio /></PortfolioFrame>
 }
